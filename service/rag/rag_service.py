@@ -141,6 +141,7 @@ class RagService:
                 "deadlines": None,
                 "calendar": None,
                 "shared_documents": None,
+                "uploaded_folders_and_files": None,
                 "documents": None,
                 "errors": [],
             }
@@ -162,6 +163,7 @@ class RagService:
             "deadlines": None,
             "calendar": None,
             "shared_documents": None,
+            "uploaded_folders_and_files": None,
             "documents": None,
             "errors": [],
         }
@@ -277,6 +279,24 @@ class RagService:
             except BackendAPIError as exc:
                 context["errors"].append(
                     f"shared_documents_error: {exc.status_code} {exc.detail}"
+                )
+
+        if BackendEndpoint.DOCUMENT_FOLDER.value in endpoint_map:
+            try:
+                params = endpoint_map[BackendEndpoint.DOCUMENT_FOLDER.value].get(
+                    "query_params", {}
+                )
+                context["uploaded_folders_and_files"] = await buddy_service.get_folder(
+                    token=token,
+                    folderId=params.get("folderId", ""),
+                    page=params.get("page", 1),
+                    limit=params.get("limit", 15),
+                    sortType=params.get("sortType", "desc"),
+                    sortBy=params.get("sortBy", "createdAt"),
+                )
+            except BackendAPIError as exc:
+                context["errors"].append(
+                    f"document_folder_error: {exc.status_code} {exc.detail}"
                 )
 
         if BackendEndpoint.DOCUMENT_SEARCH.value in endpoint_map:

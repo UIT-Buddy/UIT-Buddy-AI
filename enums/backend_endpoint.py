@@ -13,6 +13,7 @@ class BackendEndpoint(str, Enum):
     SCHEDULE_DEADLINE_CREATE = "schedule_deadline_create"
     SCHEDULE_CALENDAR = "schedule_calendar"
     DOCUMENT_SHARED = "document_shared_with_me"
+    DOCUMENT_FOLDER = "document_folder"
     DOCUMENT_SEARCH = "document_search"
     DOCUMENT_DOWNLOAD = "document_download"
     QUERY_UIT_DOCUMENT = "query_uit_document"

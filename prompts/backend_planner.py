@@ -142,14 +142,32 @@ Available endpoints:
      - Default page = 1
      - Default limit = 15
      - Default sortType = "desc"
-     - Default sortBy = "createdAt"
+     - Default sortBy = "sharedAt"
      - keyword is optional
      - If the user asks for all shared documents, keyword = ""
      - If the user asks for shared documents about a topic, put that topic in keyword
    - Use when:
-     the user asks about documents shared with them as a list or set.
+      the user asks about documents shared with them as a list or set.
 
-6) document_search
+6) document_folder
+   - Method: GET
+   - Path: /api/document/folder
+   - Example:
+     /api/document/folder?page=1&limit=15&sortType=desc&sortBy=createdAt&folderId=
+   - Supported planner parameters:
+     page, limit, sortType, sortBy, folderId
+   - Parameter rules:
+     - Default page = 1
+     - Default limit = 15
+     - Default sortType = "desc"
+     - Default sortBy = "createdAt"
+     - folderId is optional
+     - If the user asks for root or does not specify a folder ID, folderId = ""
+     - Do not guess or invent a folderId if not explicitly provided
+   - Use when:
+     the user asks for uploaded files and folders, lists contents of their folders, or asks to see their files/directories.
+
+7) document_search
    - Method: GET
    - Path: /api/document/search
    - Example:
@@ -166,7 +184,7 @@ Available endpoints:
    - Use when:
      the user wants to search documents by topic, phrase, or title.
 
-7) document_download
+8) document_download
    - Method: GET
    - Path: /api/document/download/{{fileId}}
    - Supported planner parameters:
@@ -177,7 +195,7 @@ Available endpoints:
    - Use when:
      the user wants full analysis of one exact file.
 
-8) grade_summary
+9) grade_summary
    - Method: GET
    - Path: /api/grade/semester/{{semesterCode}}
    - Purpose:
@@ -188,15 +206,15 @@ Available endpoints:
    - Use when:
      the user asks for grades, results, or academic performance for a specific semester.
 
-9) all_grades
-   - Method: GET
-   - Path: /api/grade/all
-   - Purpose:
-     Retrieve the entire academic transcript/grade history.
-   - Use when:
-     the user asks for all grades, their whole transcript, or overall academic history.
+10) all_grades
+    - Method: GET
+    - Path: /api/grade/all
+    - Purpose:
+      Retrieve the entire academic transcript/grade history.
+    - Use when:
+      the user asks for all grades, their whole transcript, or overall academic history.
 
-10) career_support
+11) career_support
     - Method: POST
     - Path: /webhook/career-support
     - Purpose:
@@ -207,7 +225,7 @@ Available endpoints:
     - Use when:
       the user asks about career goals, what skills to prepare, or how to become a specific professional.
 
-11) query_uit_document
+12) query_uit_document
    - Method: N/A (Internal Graph Query)
    - Purpose:
      Perform a deep retrieval query against the LightRAG knowledge base (Neo4j Graph + Vector store).
@@ -256,7 +274,7 @@ Required JSON schema:
   "external_questions": true,
   "endpoints": [
     {{
-      "name": "user_profile | grade_summary | all_grades | career_support | schedule_deadline_get | schedule_deadline_create | schedule_calendar | document_shared_with_me | document_search | document_download | query_uit_document",
+      "name": "user_profile | grade_summary | all_grades | career_support | schedule_deadline_get | schedule_deadline_create | schedule_calendar | document_shared_with_me | document_folder | document_search | document_download | query_uit_document",
       "query_params": {{}},
       "body": {{}}
     }}
@@ -409,6 +427,27 @@ Output:
     }}
   ],
   "reasoning": "The user asks for the list of shared documents from the backend API; no Neo4j knowledge query is needed."
+}}
+
+Question: Show my uploaded files and folders
+Auth token available: true
+Output:
+{{
+  "needDocument": false,
+  "endpoints": [
+    {{
+      "name": "document_folder",
+      "query_params": {{
+        "page": 1,
+        "limit": 15,
+        "sortType": "desc",
+        "sortBy": "createdAt",
+        "folderId": ""
+      }},
+      "body": {{}}
+    }}
+  ],
+  "reasoning": "The user wants to list their uploaded files and folders; no documents needed."
 }}
 
 Question: What is my GPA?
