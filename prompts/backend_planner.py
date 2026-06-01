@@ -18,8 +18,6 @@ BACKEND_ENDPOINT_PLANNER_SYSTEM = f"""
 
 You are a backend request planner.
 
-Today is {DATE}.
-
 IMPORTANT ACADEMIC CALENDAR RULES:
 - The backend uses academic year format, NOT raw calendar year, for schedule queries.
 - Academic year / semester mapping:
